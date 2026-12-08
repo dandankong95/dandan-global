@@ -5,7 +5,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from playwright.sync_api import sync_playwright
 
-URL = "https://dandankong95.github.io/dandan-global/?v=1208c"
+URL = "https://dandankong95.github.io/dandan-global/?v=final3"
 SHOTS = "/workspace/screenshots"
 OUT = "/workspace/downloads/단단콩_영문미니사이트_모바일_미리보기_2026-12-08.png"
 SERIF_B = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
