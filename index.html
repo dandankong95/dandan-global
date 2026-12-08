@@ -43,6 +43,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+[id]{scroll-margin-top:76px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;
   line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-wrap:break-word}
 img,svg{display:block;max-width:100%}
@@ -89,7 +90,7 @@ button{font-family:inherit}
 .kicker:before{content:"";width:22px;height:1px;background:var(--gold);opacity:.55}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.7vw,56px);line-height:1.14;
   letter-spacing:-.028em;margin:18px 0 0}
-.hero h1 em{font-style:italic;font-weight:400;background:linear-gradient(to top,rgba(243,234,216,.95) 26%,transparent 26%);padding-bottom:2px}
+.hero h1 em{font-style:italic;font-weight:400;color:#6b5636}
 .hero .lead{margin:22px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.8;max-width:44ch}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .hero .chips{display:flex;flex-wrap:wrap;gap:7px;margin:30px 0 0;padding:22px 0 0;border-top:1px solid var(--line);list-style:none}
@@ -130,6 +131,7 @@ button{font-family:inherit}
   border:1px solid rgba(239,233,219,.2);border-radius:999px;padding:5px 9px}
 @media(max-width:960px){
   .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero .actions .btn{flex:1 1 100%}
   .moon-card{justify-self:start;max-width:380px;aspect-ratio:1/.92}
   .hero{padding:44px 0 18px}
 }
@@ -281,7 +283,7 @@ button{font-family:inherit}
 .pcard h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.015em;margin:0}
 .pcard .pl{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--ink-3);margin:5px 0 0}
 .pcard p{font-size:13.4px;line-height:1.75;color:var(--ink-2);margin:12px 0 0}
-.pcard dl{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
+.pcard dl{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;margin-top:auto}
 .pcard dl div{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:baseline}
 .pcard dt{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .pcard dd{margin:0;font-size:12.3px;color:var(--ink-2);line-height:1.55}
@@ -975,7 +977,7 @@ button{font-family:inherit}
     copyBtn.textContent = "Copy my result";
     copyBtn.classList.remove("copied");
 
-    resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /* copy / share */
@@ -1067,7 +1069,7 @@ button{font-family:inherit}
     },
     x: {
       label: "X",
-      note: "Links count as 23 characters on X no matter how long they are — the estimate below already does that.",
+      note: "Links count as 23 characters on X no matter how long they are — the estimate in the meter already does that.",
       limits: [
         { k: "xchars", max: 280, label: "Post characters" },
         { k: "tags", max: 3, label: "Hashtags (1–2 reads best)" }
